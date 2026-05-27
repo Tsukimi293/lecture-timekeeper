@@ -1,0 +1,28 @@
+.current-time {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--space-sm) 0;
+}
+
+.current-time-hm {
+  font-family: var(--font-mono);
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.current-time-colon {
+  animation: tick 1s ease-in-out infinite;
+}
+
+.current-time-sec {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-width: 2ch;
+}

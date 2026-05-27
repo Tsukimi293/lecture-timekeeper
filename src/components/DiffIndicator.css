@@ -1,0 +1,91 @@
+.diff-indicator {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  transition: all 0.3s var(--ease-out);
+}
+
+.diff-indicator--idle {
+  text-align: center;
+}
+
+.diff-indicator--idle .diff-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.diff-indicator--ahead {
+  background: var(--color-ahead-dim);
+}
+
+.diff-indicator--behind {
+  background: var(--color-behind-dim);
+}
+
+.diff-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.diff-icon {
+  font-size: 1rem;
+}
+
+.diff-value {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.diff-indicator--ahead .diff-value {
+  color: var(--color-ahead);
+}
+
+.diff-indicator--behind .diff-value {
+  color: var(--color-behind);
+}
+
+.diff-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* プログレスバー */
+.diff-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.diff-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-ahead);
+  transition: width 1s linear;
+}
+
+.diff-indicator--behind .diff-progress-fill {
+  background: var(--color-behind);
+}
+
+.diff-progress-overflow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-behind);
+  opacity: 0.6;
+  animation: shimmer 2s linear infinite;
+  background-size: 200% 100%;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 82, 82, 0.5),
+    transparent
+  );
+}

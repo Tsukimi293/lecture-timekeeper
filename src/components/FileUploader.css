@@ -1,0 +1,219 @@
+.uploader-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--space-lg);
+}
+
+.uploader-content {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  animation: slide-up 0.6s var(--ease-out);
+}
+
+/* ── ロゴ ── */
+.uploader-logo {
+  text-align: center;
+}
+
+.uploader-logo-icon {
+  font-size: 56px;
+  margin-bottom: var(--space-sm);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.uploader-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.uploader-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-top: var(--space-xs);
+}
+
+/* ── ドロップゾーン ── */
+.drop-zone {
+  width: 100%;
+  padding: var(--space-xl) var(--space-lg);
+  border: 2px dashed var(--bg-glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  text-align: center;
+  transition: all 0.3s var(--ease-out);
+  cursor: pointer;
+}
+
+.drop-zone:hover,
+.drop-zone--active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.1);
+}
+
+.drop-zone--loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.drop-zone-icon {
+  font-size: 40px;
+  margin-bottom: var(--space-md);
+}
+
+.drop-zone-text {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.drop-zone-hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: var(--space-sm) 0;
+}
+
+.file-select-btn {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--accent-gradient);
+  color: var(--bg-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s;
+}
+
+.file-select-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.file-select-btn:active {
+  transform: scale(0.97);
+}
+
+.drop-zone-format {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-top: var(--space-sm);
+}
+
+.drop-zone-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--text-secondary);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--bg-glass-border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── エラー ── */
+.uploader-error {
+  width: 100%;
+  padding: var(--space-md);
+  background: var(--color-behind-dim);
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-behind);
+  font-size: 0.85rem;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* ── デモボタン ── */
+.demo-btn {
+  width: 100%;
+  padding: var(--space-md);
+  background: var(--bg-card);
+  border: 1px solid var(--bg-glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s var(--ease-out);
+}
+
+.demo-btn:hover {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: rgba(0, 229, 255, 0.3);
+}
+
+/* ── フォーマットヘルプ ── */
+.format-help {
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.format-help summary {
+  padding: var(--space-md);
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.format-help summary:hover {
+  color: var(--text-primary);
+}
+
+.format-help-content {
+  padding: 0 var(--space-md) var(--space-md);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.format-help-content p {
+  margin-bottom: var(--space-sm);
+}
+
+.format-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-sm);
+  font-size: 0.75rem;
+}
+
+.format-table th,
+.format-table td {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--bg-glass-border);
+  text-align: left;
+}
+
+.format-table th {
+  background: var(--bg-secondary);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.format-table td {
+  color: var(--text-muted);
+}

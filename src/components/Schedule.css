@@ -1,0 +1,187 @@
+.schedule {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm) var(--space-md);
+  gap: 0;
+}
+
+/* ── 各アイテム ── */
+.schedule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  transition: all 0.3s var(--ease-out);
+  position: relative;
+  animation: slide-up 0.4s var(--ease-out) both;
+}
+
+.schedule-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.schedule-item:active {
+  transform: scale(0.98);
+}
+
+/* ── ステータス別スタイル ── */
+
+/* 完了 */
+.schedule-item--completed {
+  opacity: 0.5;
+}
+
+.schedule-item--completed .schedule-item-title {
+  text-decoration: line-through;
+  color: var(--color-completed-text);
+}
+
+.schedule-item--completed .schedule-item-time {
+  color: var(--color-completed-text);
+}
+
+/* 進行中 */
+.schedule-item--active {
+  background: var(--accent-dim);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  animation: pulse-glow 2s ease-in-out infinite, slide-up 0.4s var(--ease-out) both;
+}
+
+.schedule-item--active .schedule-item-title {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.schedule-item--active .time-range {
+  color: var(--accent);
+}
+
+/* 現在時刻範囲にあるアイテム */
+.schedule-item--time-current:not(.schedule-item--active) {
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--accent);
+}
+
+/* ── インジケーター ── */
+.schedule-item-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 20px;
+  padding-top: 2px;
+  position: relative;
+}
+
+.indicator-done {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-completed);
+  color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.indicator-active {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  position: relative;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.indicator-active::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.indicator-upcoming {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-glass-border);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+/* タイムライン線 */
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--bg-glass-border);
+  margin-top: 4px;
+}
+
+.timeline-line--done {
+  background: var(--color-completed);
+}
+
+/* ── コンテンツ ── */
+.schedule-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.schedule-item-time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: 2px;
+}
+
+.time-range {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.time-now-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--bg-primary);
+  letter-spacing: 0.05em;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.schedule-item-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.schedule-item-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── 所要時間 ── */
+.schedule-item-duration {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
